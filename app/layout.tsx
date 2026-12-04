@@ -8,7 +8,7 @@ import { ModalProvider } from "@/components/providers/modal-provider";
 import { EdgeStoreProvider } from "@/lib/edgestore";
 import { ClerkProvider } from "@clerk/nextjs";
 import { ToasterProvider } from "@/components/providers/toaster-provider";
-import { shadcn } from "@clerk/themes";
+import { dark, neobrutalism, shadcn, shadesOfPurple } from "@clerk/ui/themes";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
@@ -48,6 +48,7 @@ export default function RootLayout({
         className={`${inter.className} ${inter.variable} ${lora.variable} ${jetbrainsMono.variable}`}
       >
         <ClerkProvider
+          afterSignOutUrl="/"
           appearance={{
             theme: shadcn,
           }}
