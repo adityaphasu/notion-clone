@@ -21,7 +21,13 @@ export default defineSchema({
     lastOpenedAt: v.optional(v.number()),
   })
     .index("by_user", ["userId"])
-    .index("by_user_parent", ["userId", "parentDocument"]),
+    .index("by_user_parent", ["userId", "parentDocument"])
+    .index("by_user_recent", [
+      "userId",
+      "isArchived",
+      "isPublished",
+      "lastOpenedAt",
+    ]),
 
   userSettings: defineTable({
     userId: v.string(),

@@ -569,18 +569,16 @@ export const getRecentlyOpened = query({
 
     const documents = await ctx.db
       .query("documents")
-      .withIndex("by_user", (q) => q.eq("userId", userId))
-      .filter((q) =>
-        q.and(
-          q.eq(q.field("isArchived"), false),
-          q.eq(q.field("isPublished"), false),
-        ),
+      .withIndex("by_user_recent", (q) =>
+        q
+          .eq("userId", userId)
+          .eq("isArchived", false)
+          .eq("isPublished", false)
+          .gt("lastOpenedAt", 0),
       )
-      .collect();
+      .order("desc")
+      .take(4);
 
-    return documents
-      .filter((doc) => doc.lastOpenedAt)
-      .sort((a, b) => (b.lastOpenedAt ?? 0) - (a.lastOpenedAt ?? 0))
-      .slice(0, 4);
+    return documents;
   },
 });
